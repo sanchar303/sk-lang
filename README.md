@@ -7,12 +7,16 @@
     <a href="./compiler.exe">
       <img src="https://img.shields.io/badge/Download-compiler.exe-16a34a?style=for-the-badge&logo=windows&logoColor=white" alt="Download compiler.exe" />
     </a>
+    <a href="./skide.exe">
+      <img src="https://img.shields.io/badge/Download-skide.exe-2563eb?style=for-the-badge&logo=windows&logoColor=white" alt="Download skide.exe" />
+    </a>
     <img src="https://img.shields.io/badge/Target-Windows%20.exe-0ea5e9?style=for-the-badge" alt="Target Windows .exe" />
     <img src="https://img.shields.io/badge/Extension-.sk-1e293b?style=for-the-badge" alt="Extension .sk" />
   </p>
 
   <p>
-    <strong>Direct Compiler Download:</strong> <a href="./compiler.exe"><code>compiler.exe</code></a>
+    <strong>Direct Compiler Download:</strong> <a href="./compiler.exe"><code>compiler.exe</code></a> &bull;
+    <strong>Direct IDE Download:</strong> <a href="./skide.exe"><code>skide.exe</code></a>
   </p>
 </div>
 
@@ -20,7 +24,7 @@
 
 ## Overview
 
-**SKLang** turns clean, indentation-driven `.sk` source files into native Windows executables with zero external runtime dependencies. Every compiled `.exe` supports custom window titles, embedded `.png`/`.ico` icons, native text-to-speech, shell command execution, and automatic pause-on-exit so double-clicked apps never close before you read the output.
+**SKLang** turns clean, indentation-driven `.sk` source files into native Windows executables with zero external runtime dependencies. Write and run programs inside **[`skide.exe`](./skide.exe)** or compile directly from the terminal with **[`compiler.exe`](./compiler.exe)**. Every compiled `.exe` supports custom window titles, embedded `.png`/`.ico` icons, native text-to-speech, shell command execution, and automatic pause-on-exit so double-clicked apps never close before you read the output.
 
 ---
 
@@ -51,6 +55,30 @@ compiler.exe hello.sk
 | `compiler.exe app.sk -r` | Compiles `app.sk` and immediately runs `app.exe`. |
 
 > **Note:** Double-clicking any compiled `.exe` in File Explorer automatically waits for a keypress at the end of execution before closing the console window.
+
+---
+
+## SK IDE
+
+Download **[`skide.exe`](./skide.exe)** to write, edit, compile, and run `.sk` programs in a single desktop window without using the terminal.
+
+### Features
+
+- **Syntax Highlighting & Line Gutter:** Color-coded keywords, strings, numbers, and comments with live line numbers and automatic indentation.
+- **One-Click Compile & Run (`F5`):** Prompts for a `.sk` save location on new files, auto-saves edits on existing files, recompiles a fresh `.exe`, and opens the program window.
+- **Live Compiler Log:** Displays `[skide.exe]` and `[EXECUTABLE]` build status alongside exact line numbers on syntax errors.
+- **Standalone Compilation:** Uses `compiler.exe` when placed in the same folder, or compiles directly with its built-in SKLang compiler engine.
+
+### Menu & Shortcuts
+
+| Action | Menu | Shortcut |
+| :--- | :--- | :--- |
+| New `.sk` file | `File > New` | `Ctrl+N` |
+| Open `.sk` file | `File > Open...` | `Ctrl+O` |
+| Save | `File > Save` | `Ctrl+S` |
+| Save As | `File > Save As...` | `Ctrl+Shift+S` |
+| Compile & Run | `▶ Run (F5)` | `F5` |
+| Exit IDE | `File > Exit` | `Alt+F4` |
 
 ---
 
@@ -119,9 +147,9 @@ Done.
 
 `store` handles direct assignment, interactive keyboard prompts, and in-place variable updates using `into` or `in`:
 
-* **Double quotes (`"..."`)** store a string literal directly.
-* **Single quotes (`'...'`)** print the text as a prompt, wait for user input, and store the entered value (automatically parsing numbers if numeric).
-* **Prefix operators (`+`, `-`, `*`, `/`, `%`)** update an existing variable in place.
+- **Double quotes (`"..."`)** store a string literal directly.
+- **Single quotes (`'...'`)** print the text as a prompt, wait for user input, and store the entered value (automatically parsing numbers if numeric).
+- **Prefix operators (`+`, `-`, `*`, `/`, `%`)** update an existing variable in place.
 
 ```text
 // Store numbers, decimals, and strings
@@ -173,8 +201,8 @@ False
 
 SKLang supports both fixed-count loops and condition-driven loops:
 
-* **`repeat N`**: Repeats the indented block `N` times.
-* **`repeat a:var (condition) step`**: Repeats while `condition` is true (`a` denotes an unknown iteration count, `var` is the tracking variable, and `step` runs at the end of each cycle).
+- **`repeat N`**: Repeats the indented block `N` times.
+- **`repeat a:var (condition) step`**: Repeats while `condition` is true (`a` denotes an unknown iteration count, `var` is the tracking variable, and `step` runs at the end of each cycle).
 
 ```text
 // Fixed-count loop
