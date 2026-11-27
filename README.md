@@ -243,7 +243,7 @@ store run 'echo System Ready' into status
 say 'Result: ' status
 
 // Capture using a variable
-store 'ver' into info_cmd
+store "ver" into info_cmd
 store run info_cmd into win_ver
 say win_ver
 
