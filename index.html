@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary Title & Favicon -->
+  <title>SK Programming Language</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Core Search Engine Optimization Meta Tags -->
+  <meta name="description" content="SK Programming Language (.sk) — a clean, indentation-driven programming language that compiles directly into standalone Windows .exe binaries with smart store syntax, native speech, and shell automation." />
+  <meta name="keywords" content="SK Programming Language, SKLang, SK compiler, .sk language, Windows exe compiler, Sanchar Koirala, lightweight programming language, smart syntax language, native Windows executable compiler, custom programming language" />
+  <meta name="author" content="Sanchar Koirala" />
+  <meta name="creator" content="Sanchar Koirala" />
+  <meta name="publisher" content="Sanchar Koirala" />
+  <meta name="application-name" content="SK Programming Language" />
+  <meta name="subject" content="SK Programming Language & Native Windows Compiler" />
+  <meta name="classification" content="Programming Language, Compiler, Developer Tools" />
+  <meta name="category" content="Technology, Software Development, Compilers" />
+  <meta name="coverage" content="Worldwide" />
+  <meta name="distribution" content="Global" />
+  <meta name="rating" content="General" />
+  <meta name="language" content="English" />
+  <meta name="revisit-after" content="3 days" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#07090d" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="msapplication-TileColor" content="#07090d" />
+  <meta name="msapplication-TileImage" content="favicon.png" />
+
+  <!-- Open Graph / Social Search Indexing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SK Programming Language" />
+  <meta property="og:title" content="SK Programming Language" />
+  <meta property="og:description" content="Clean, indentation-driven .sk syntax that compiles straight to standalone Windows .exe binaries. Explore the language and compiler on GitHub." />
+  <meta property="og:image" content="favicon.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="SK Programming Language Emblem" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X Card Meta Tags -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SK Programming Language" />
+  <meta name="twitter:description" content="Clean, smart .sk syntax compiled straight into native Windows .exe executables." />
+  <meta name="twitter:image" content="favicon.png" />
+  <meta name="twitter:image:alt" content="SK Programming Language Emblem" />
+
+  <!-- Structured Data (JSON-LD) for Rich Search Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ComputerLanguage",
+        "name": "SK Programming Language",
+        "alternateName": ["SKLang", "SK"],
+        "description": "A clean, indentation-driven programming language using .sk source files that compiles directly into standalone Windows .exe executables.",
+        "author": {
+          "@type": "Person",
+          "name": "Sanchar Koirala",
+          "url": "https://github.com/sanchar303"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "SK Programming Language",
+        "programmingLanguage": "SK",
+        "codeRepository": "https://github.com/sanchar303/sk-lang",
+        "runtimePlatform": "Windows",
+        "author": {
+          "@type": "Person",
+          "name": "Sanchar Koirala",
+          "url": "https://github.com/sanchar303"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #06080c;
+      --bg-deep: #0b0f17;
+      --surface-glass: rgba(16, 22, 34, 0.62);
+      --surface-elevated: rgba(22, 30, 46, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(255, 255, 255, 0.22);
+      --text-primary: #f4f7fb;
+      --text-secondary: #98a6bd;
+      --text-muted: #627088;
+      --accent-ice: #7dd3fc;
+      --accent-emerald: #34d399;
+      --accent-chrome: #e2e8f0;
+      --mx: 50%;
+      --my: 25%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(125, 211, 252, 0.13), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 85% 35%, rgba(52, 211, 153, 0.06), transparent 60%),
+        linear-gradient(180deg, #070a10 0%, #05070b 100%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Ambient Subtle Grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 78%);
+    }
+
+    /* Physics Particle Canvas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Main Container */
+    .shell {
+      position: relative;
+      z-index: 2;
+      width: min(1040px, 92vw);
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 56px) 0 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 7vw, 76px);
+    }
+
+    /* Top Minimal Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 19, 30, 0.65);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 12px var(--accent-emerald);
+    }
+
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-gh:hover {
+      transform: translateY(-1px);
+      border-color: rgba(125, 211, 252, 0.45);
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.18), rgba(255, 255, 255, 0.06));
+    }
+
+    .nav-gh:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Hero Section with Round Shiny Depth Bezel */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      padding-top: 6px;
+    }
+
+    .bezel-stage {
+      perspective: 900px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bezel-outer {
+      width: clamp(138px, 22vw, 174px);
+      height: clamp(138px, 22vw, 174px);
+      border-radius: 50%;
+      padding: 11px;
+      position: relative;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: transform 0.14s ease-out, box-shadow 0.3s ease;
+      background:
+        conic-gradient(
+          from 215deg at 50% 50%,
+          #475569 0deg,
+          #f8fafc 48deg,
+          #64748b 105deg,
+          #1e293b 165deg,
+          #e2e8f0 225deg,
+          #475569 290deg,
+          #f8fafc 340deg,
+          #475569 360deg
+        );
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.78),
+        0 0 42px rgba(125, 211, 252, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.9);
+    }
+
+    .bezel-stage:hover .bezel-outer {
+      box-shadow:
+        0 30px 65px rgba(0, 0, 0, 0.85),
+        0 0 58px rgba(125, 211, 252, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.9);
+    }
+
+    /* Animated Specular Rim Ring */
+    .bezel-outer::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    /* Inner Deep Cavity */
+    .bezel-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 52%),
+        radial-gradient(circle at 50% 35%, #1c273b 0%, #090d16 74%, #04060a 100%);
+      box-shadow:
+        inset 0 10px 22px rgba(0, 0, 0, 0.92),
+        inset 0 -4px 12px rgba(125, 211, 252, 0.22),
+        0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Glass Dome Top Reflection */
+    .bezel-inner::after {
+      content: "";
+      position: absolute;
+      top: 4%;
+      left: 12%;
+      width: 76%;
+      height: 44%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.02) 100%);
+      pointer-events: none;
+    }
+
+    .bezel-icon {
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+    }
+
+    .bezel-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: clamp(2.1rem, 4.5vw, 2.8rem);
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 15%, #94a3b8 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-ice);
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5.4vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 25%, #9fb0c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 560px;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #06090f;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      border: 1px solid #ffffff;
+      box-shadow:
+        0 14px 34px rgba(125, 211, 252, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 42px rgba(125, 211, 252, 0.34),
+        0 6px 16px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 #ffffff;
+    }
+
+    .cta-primary:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .cta-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* 3 Core Pillars Grid */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px 24px;
+      border-radius: var(--radius-xl);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 18px 40px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-bright);
+    }
+
+    .card-chip {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+    }
+
+    .card h2 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .card code {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent-ice);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Interactive Code Showcase */
+    .showcase {
+      border-radius: var(--radius-xl);
+      background: rgba(11, 15, 24, 0.82);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 24px 54px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .showcase-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .dots span:first-child { background: #ef4444; opacity: 0.8; }
+    .dots span:nth-child(2) { background: #f59e0b; opacity: 0.8; }
+    .dots span:nth-child(3) { background: #10b981; opacity: 0.8; }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .tab-pill:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-pill.active {
+      color: var(--text-primary);
+      background: rgba(125, 211, 252, 0.13);
+      border-color: rgba(125, 211, 252, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .code-pane {
+      padding: clamp(18px, 3vw, 28px);
+      font-family: var(--font-mono);
+      font-size: clamp(0.82rem, 1.5vw, 0.92rem);
+      line-height: 1.68;
+      color: #dbeafe;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .kw { color: #7dd3fc; font-weight: 600; }
+    .str-s { color: #34d399; }
+    .str-d { color: #fbbf24; }
+    .num { color: #f472b6; }
+    .cmt { color: #5c6b82; font-style: italic; }
+    .op { color: #94a3b8; }
+
+    .showcase-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.25);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .cli-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cli-pill strong {
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    /* Bottom Repo Banner */
+    .repo-strip {
+      padding: clamp(22px, 3.5vw, 32px);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(20, 28, 44, 0.78), rgba(11, 15, 24, 0.85));
+      border: 1px solid var(--border-bright);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 20px 46px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .repo-copy h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .repo-copy p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px 16px 32px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding: 8px 10px 8px 16px;
+      }
+      .cta-primary {
+        width: 100%;
+        justify-content: center;
+      }
+      .repo-strip .cta-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <main class="shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand-tag">
+        <span class="brand-dot"></span>
+        <span>SKLANG</span>
+      </div>
+      <a class="nav-gh" href="https://github.com/sanchar303/sk-lang" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        <span>sanchar303/sk-lang</span>
+      </a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="bezel-stage" id="bezel-stage" title="SK Programming Language">
+        <div class="bezel-outer" id="bezel-outer">
+          <div class="bezel-inner">
+            <img
+              src="favicon.png"
+              alt="SK Programming Language Logo"
+              class="bezel-icon"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="bezel-fallback">SK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-badge">.sk &rarr; Native Windows .exe</div>
+
+      <h1>SK Programming Language</h1>
+
+      <p class="hero-lead">
+        Clean, indentation-driven syntax that compiles directly into standalone Windows executables with embedded icons, smart variables, speech, and shell control.
+      </p>
+
+      <div class="hero-actions">
+        <a class="cta-primary" href="https://github.com/sanchar303/sk-lang" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Get Compiler &amp; Docs on GitHub</span>
+        </a>
+      </div>
+      <div class="cta-note">Compiler binary &amp; full reference available in the GitHub repository</div>
+    </section>
+
+    <!-- What Makes SK Different -->
+    <section class="pillars" aria-label="Core Language Highlights">
+      <article class="card">
+        <span class="card-chip">01 / Smart store</span>
+        <h2>Intent-Aware Quotes &amp; Mutation</h2>
+        <p>
+          Double quotes assign literals (<code>store "SK" into x</code>), single quotes prompt for input (<code>store 'Name: ' into x</code>), and prefixes mutate in place (<code>store +1 into x</code>).
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-chip">02 / Zero Boilerplate</span>
+        <h2>Natural Flow &amp; Smart Loops</h2>
+        <p>
+          Write conditions directly with <code>False</code> fallback branches, fixed <code>repeat 3</code> blocks, or condition-tracked loops like <code>repeat a:i (i &lt;= 10) store +1 into i</code>.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-chip">03 / Native Windows .exe</span>
+        <h2>Built-In Icons, Voice &amp; Shell</h2>
+        <p>
+          Set window titles and embed icons in one line (<code>head 'App' with 'favicon.png'</code>), speak text via <code>speak</code>, and capture OS commands with <code>store run</code>.
+        </p>
+      </article>
+    </section>
+
+    <!-- Minimal Code Switcher -->
+    <section class="showcase" aria-label="SK Syntax Preview">
+      <div class="showcase-bar">
+        <div class="dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="tab-group" id="code-tabs">
+          <div class="tab-pill active" data-tab="basics" role="button" tabindex="0">hello.sk</div>
+          <div class="tab-pill" data-tab="loops" role="button" tabindex="0">loops.sk</div>
+          <div class="tab-pill" data-tab="system" role="button" tabindex="0">system.sk</div>
+        </div>
+      </div>
+
+      <div class="code-pane" id="code-display"></div>
+
+      <div class="showcase-foot">
+        <div class="cli-pill">
+          <span>[compiler.exe] :</span>
+          <strong id="active-filename">hello.sk</strong>
+        </div>
+        <span>Zero external runtime &bull; Auto-pause on double-click</span>
+      </div>
+    </section>
+
+    <!-- GitHub Redirect Banner -->
+    <section class="repo-strip">
+      <div class="repo-copy">
+        <h3>Ready to compile your first .sk file?</h3>
+        <p>Download <code>compiler.exe</code> and explore the complete syntax guide on GitHub.</p>
+      </div>
+      <a class="cta-primary" href="https://github.com/sanchar303/sk-lang" target="_blank" rel="noopener noreferrer">
+        <span>Open GitHub Repository &rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Sanchar Koirala | All rights reserved
+  </footer>
+
+  <script>
+    (() => {
+      /* --- 1. Interactive Syntax Tabs --- */
+      const SNIPPETS = {
+        basics: [
+          `<span class="cmt">// Window title + embedded .exe icon</span>`,
+          `<span class="kw">head</span> <span class="str-s">'Hello World'</span> <span class="kw">with</span> <span class="str-s">'favicon.png'</span>`,
+          ``,
+          `<span class="kw">make</span> greet(user, score)`,
+          `          <span class="kw">say</span> <span class="str-s">'Welcome '</span> user <span class="str-s">'!'</span>`,
+          `          score <span class="op">&gt;=</span> <span class="num">50</span>`,
+          `                    <span class="kw">say</span> <span class="str-s">'Status: Passed'</span>`,
+          `          <span class="kw">False</span>`,
+          `                    <span class="kw">say</span> <span class="str-s">'Status: Failed'</span>`,
+          `          <span class="kw">back</span> mul(score, <span class="num">2</span>)`,
+          `<span class="kw">end</span>`,
+          ``,
+          `<span class="kw">store</span> <span class="str-s">'Enter your name: '</span> <span class="kw">into</span> player`,
+          `<span class="kw">store</span> <span class="str-s">'Enter your score: '</span> <span class="kw">into</span> pts`,
+          `<span class="kw">store</span> greet(player, pts) <span class="kw">into</span> bonus`,
+          `<span class="kw">say</span> <span class="str-s">'Bonus: '</span> bonus`
+        ].join("\n"),
+
+        loops: [
+          `<span class="cmt">// Smart in-place mutation &amp; condition loops</span>`,
+          `<span class="kw">store</span> <span class="str-d">"Sanchar"</span> <span class="kw">into</span> name`,
+          `<span class="kw">store</span> <span class="op">+</span><span class="str-d">" Koirala"</span> <span class="kw">into</span> name`,
+          `<span class="kw">say</span> <span class="str-s">'Developer: '</span> name`,
+          `<span class="kw">line</span>`,
+          ``,
+          `<span class="kw">store</span> <span class="num">1</span> <span class="kw">into</span> i`,
+          `<span class="kw">repeat</span> a:i (i <span class="op">&lt;=</span> <span class="num">5</span>) <span class="kw">store</span> <span class="op">+</span><span class="num">1</span> <span class="kw">into</span> i`,
+          `          <span class="kw">say</span> <span class="str-s">'Cycle #'</span> i`
+        ].join("\n"),
+
+        system: [
+          `<span class="cmt">// Native text-to-speech &amp; shell command capture</span>`,
+          `<span class="kw">store</span> <span class="str-d">"Sanchar"</span> <span class="kw">into</span> user`,
+          `<span class="kw">store</span> <span class="num">26</span> <span class="kw">into</span> age`,
+          `<span class="kw">speak</span> user <span class="str-s">' is '</span> age <span class="str-s">' years old.'</span>`,
+          ``,
+          `<span class="kw">store</span> <span class="str-d">"ver"</span> <span class="kw">into</span> cmd`,
+          `<span class="kw">store</span> <span class="kw">run</span> cmd <span class="kw">into</span> os_info`,
+          `<span class="kw">say</span> os_info`
+        ].join("\n")
+      };
+
+      const codeDisplay = document.getElementById("code-display");
+      const activeFileLabel = document.getElementById("active-filename");
+      const tabs = document.querySelectorAll(".tab-pill");
+
+      function selectTab(key) {
+        tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === key));
+        codeDisplay.innerHTML = SNIPPETS[key] || SNIPPETS.basics;
+        activeFileLabel.textContent = `${key === "basics" ? "hello" : key}.sk`;
+      }
+
+      tabs.forEach(tab => {
+        const activate = () => selectTab(tab.dataset.tab);
+        tab.addEventListener("click", activate);
+        tab.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+      selectTab("basics");
+
+      /* --- 2. Interactive Bezel Specular Sheen & 3D Tilt --- */
+      const bezelStage = document.getElementById("bezel-stage");
+      const rootStyle = document.documentElement.style;
+
+      window.addEventListener("pointermove", e => {
+        const rect = bezelStage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / Math.max(window.innerWidth * 0.5, 1);
+        const dy = (e.clientY - cy) / Math.max(window.innerHeight * 0.5, 1);
+
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        rootStyle.setProperty("--tilt-y", `${clamp(dx * 14, -14, 14).toFixed(2)}deg`);
+        rootStyle.setProperty("--tilt-x", `${clamp(-dy * 14, -14, 14).toFixed(2)}deg`);
+
+        const localX = clamp(((e.clientX - rect.left) / rect.width) * 100, 0, 100);
+        const localY = clamp(((e.clientY - rect.top) / rect.height) * 100, 0, 100);
+        rootStyle.setProperty("--mx", `${localX.toFixed(1)}%`);
+        rootStyle.setProperty("--my", `${localY.toFixed(1)}%`);
+      }, { passive: true });
+
+      /* --- 3. Physics Particle Engine (Velocity + Momentum + Gravity + Bounce) --- */
+      const canvas = document.getElementById("particle-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+
+      const particles = [];
+      const MAX_PARTICLES = 180;
+      const GRAVITY = 740;       // px/s^2 downward acceleration
+      const AIR_DRAG = 0.986;    // velocity damping per frame
+      const RESTITUTION = 0.42;  // floor bounce energy retention
+
+      const PALETTE = [
+        { r: 125, g: 211, b: 252 }, // ice cyan
+        { r: 226, g: 232, b: 240 }, // chrome silver
+        { r: 52,  g: 211, b: 153 }, // emerald spark
+        { r: 255, g: 255, b: 255 }  // white specular
+      ];
+
+      function spawnParticle(x, y, vx, vy, burst = false) {
+        if (particles.length >= MAX_PARTICLES) particles.shift();
+        const col = PALETTE[(Math.random() * PALETTE.length) | 0];
+        const angle = Math.random() * Math.PI * 2;
+        const spread = burst ? (60 + Math.random() * 220) : (12 + Math.random() * 48);
+
+        particles.push({
+          x,
+          y,
+          px: x,
+          py: y,
+          vx: vx + Math.cos(angle) * spread,
+          vy: vy + Math.sin(angle) * spread - (burst ? 90 : 18),
+          radius: burst ? (1.6 + Math.random() * 2.2) : (1.2 + Math.random() * 1.9),
+          life: 1,
+          decay: burst ? (0.85 + Math.random() * 0.55) : (0.95 + Math.random() * 0.65),
+          col
+        });
+      }
+
+      let lastPointerX = null;
+      let lastPointerY = null;
+      let lastPointerTime = performance.now();
+
+      window.addEventListener("pointermove", e => {
+        const now = performance.now();
+        const dt = Math.max((now - lastPointerTime) / 1000, 0.004);
+
+        if (lastPointerX !== null && lastPointerY !== null) {
+          const rawVx = (e.clientX - lastPointerX) / dt;
+          const rawVy = (e.clientY - lastPointerY) / dt;
+          // Cap extreme spikes while preserving true directional momentum
+          const vx = Math.max(-1800, Math.min(1800, rawVx)) * 0.32;
+          const vy = Math.max(-1800, Math.min(1800, rawVy)) * 0.32;
+          const speed = Math.hypot(rawVx, rawVy);
+
+          const count = Math.min(4, Math.max(1, Math.floor(speed / 420)));
+          for (let i = 0; i < count; i++) {
+            const t = i / count;
+            const sx = lastPointerX + (e.clientX - lastPointerX) * t;
+            const sy = lastPointerY + (e.clientY - lastPointerY) * t;
+            spawnParticle(sx, sy, vx, vy, false);
+          }
+        }
+
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        lastPointerTime = now;
+      }, { passive: true });
+
+      window.addEventListener("pointerdown", e => {
+        for (let i = 0; i < 18; i++) {
+          spawnParticle(e.clientX, e.clientY, 0, 0, true);
+        }
+      }, { passive: true });
+
+      bezelStage.addEventListener("click", () => {
+        const rect = bezelStage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 26; i++) {
+          spawnParticle(cx, cy, 0, -60, true);
+        }
+      });
+
+      let lastFrame = performance.now();
+
+      function tick(now) {
+        const dt = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.px = p.x;
+          p.py = p.y;
+
+          // Integrate gravity & air drag
+          p.vy += GRAVITY * dt;
+          p.vx *= AIR_DRAG;
+          p.vy *= AIR_DRAG;
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          // Soft floor bounce
+          if (p.y >= height - p.radius) {
+            p.y = height - p.radius;
+            p.vy = -p.vy * RESTITUTION;
+            p.vx *= 0.85;
+          }
+
+          p.life -= p.decay * dt;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          const alpha = Math.max(0, p.life * 0.88);
+          const { r, g, b } = p.col;
+
+          // Motion momentum trail
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha * 0.45})`;
+          ctx.lineWidth = p.radius * 1.1;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          // Glowing particle core
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * (0.45 + p.life * 0.55), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
